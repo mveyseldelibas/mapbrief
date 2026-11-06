@@ -1,0 +1,71 @@
+{
+  "name": "mapbrief",
+  "version": "0.1.0",
+  "description": "Turn a geodata file into one self-contained, offline-capable HTML map you can send over WhatsApp or e-mail. No server, no account, data never leaves your device.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Mehmet Veysel Delibaş",
+  "keywords": [
+    "gis",
+    "map",
+    "geojson",
+    "shapefile",
+    "offline",
+    "html",
+    "share",
+    "leaflet",
+    "cli"
+  ],
+  "bin": {
+    "mapbrief": "bin/mapbrief.js"
+  },
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "LICENSE",
+    "README.md",
+    "CHANGELOG.md",
+    "THIRD_PARTY_LICENSES.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build:viewer": "node scripts/build-viewer.mjs",
+    "build:data": "node scripts/build-countries.mjs",
+    "dev": "vite",
+    "build": "npm run build:viewer && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "e2e": "node scripts/e2e.mjs",
+    "examples": "node scripts/make-examples.mjs",
+    "shots": "node scripts/shots.mjs"
+  },
+  "dependencies": {
+    "@tmcw/togeojson": "^7.1.2",
+    "@xmldom/xmldom": "^0.8.10",
+    "fflate": "^0.8.3",
+    "flatgeobuf": "^4.6.1",
+    "proj4": "^2.15.0",
+    "sql.js": "^1.15.2"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "leaflet": "1.9.4",
+    "playwright-core": "^1.64.1",
+    "vite": "^7.3.7",
+    "vitest": "^5.0.5"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mveyseldelibas/mapbrief.git"
+  },
+  "homepage": "https://mveyseldelibas.github.io/mapbrief/",
+  "bugs": {
+    "url": "https://github.com/mveyseldelibas/mapbrief/issues"
+  }
+}

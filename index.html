@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>mapbrief</title>
+  <meta name="description" content="Turn a geodata file into one self-contained HTML map you can send over WhatsApp or e-mail. Offline, no account, your data never leaves your device.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231a6fd4'/%3E%3Cpath d='M16 6a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z' fill='%23fff'/%3E%3Ccircle cx='16' cy='13' r='2.6' fill='%231a6fd4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/src/app/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="currentColor"/><path d="M16 6a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z" fill="#fff"/><circle cx="16" cy="13" r="2.6" fill="currentColor"/></svg><span>mapbrief</span></a>
+    <nav>
+      <button type="button" class="lang" data-lang="en" aria-label="English">EN</button>
+      <button type="button" class="lang" data-lang="tr" aria-label="Türkçe">TR</button>
+      <a href="https://github.com/mveyseldelibas/mapbrief" target="_blank" rel="noopener noreferrer" data-i18n="github">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="intro">
+      <h1 data-i18n="h1">A map you can send as one file</h1>
+      <p class="lead" data-i18n="lead"></p>
+      <label id="drop" class="drop" tabindex="0">
+        <input id="file" type="file" multiple hidden accept=".geojson,.json,.geojsonl,.ndjson,.zip,.shp,.dbf,.shx,.prj,.cpg,.kml,.kmz,.gpx,.csv,.tsv,.txt,.gpkg,.fgb">
+        <strong data-i18n="dropTitle"></strong>
+        <span data-i18n="dropFormats"></span>
+        <span class="privacy" data-i18n="privacy"></span>
+      </label>
+      <p class="try"><span data-i18n="tryExample"></span>
+        <button type="button" class="link" data-example="places.geojson" data-i18n="exPlaces"></button>
+        <button type="button" class="link" data-example="europe.geojson" data-i18n="exEurope"></button>
+        <button type="button" class="link" data-example="rivers.geojson" data-i18n="exRivers"></button>
+      </p>
+      <ul class="points">
+        <li data-i18n="pt1"></li><li data-i18n="pt2"></li><li data-i18n="pt3"></li>
+      </ul>
+    </section>
+
+    <div id="error" class="alert danger" role="alert" hidden></div>
+
+    <section id="ask" hidden>
+      <div id="crsBox" class="card" hidden>
+        <h2 data-i18n="crsTitle"></h2>
+        <p data-i18n="crsText"></p>
+        <div class="row">
+          <select id="crsSelect"></select>
+          <input id="crsCustom" type="text" data-i18n-ph="crsCustom" spellcheck="false">
+          <button type="button" id="crsApply" class="primary" data-i18n="apply"></button>
+        </div>
+      </div>
+      <div id="colBox" class="card" hidden>
+        <h2 data-i18n="colTitle"></h2>
+        <p data-i18n="colText"></p>
+        <div class="row">
+          <label><span data-i18n="latCol"></span> <select id="latCol"></select></label>
+          <label><span data-i18n="lonCol"></span> <select id="lonCol"></select></label>
+          <button type="button" id="colApply" class="primary" data-i18n="apply"></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" hidden>
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" id="tabSet" aria-selected="true" data-i18n="tabSettings"></button>
+        <button type="button" role="tab" id="tabPrev" aria-selected="false" data-i18n="tabPreview"></button>
+      </div>
+      <div class="cols">
+        <div id="settings" class="pane">
+          <div class="fileline"><strong id="fileName"></strong> <span id="fileInfo"></span> <button type="button" class="link" id="otherFile" data-i18n="otherFile"></button></div>
+          <ul id="notes" class="notes"></ul>
+          <div id="layerBox" class="field" hidden><label><span data-i18n="layer"></span> <select id="layerSel"></select></label></div>
+
+          <details open class="sec"><summary data-i18n="secMap"></summary>
+            <label class="field"><span data-i18n="title"></span><input id="title" type="text" maxlength="120"></label>
+            <label class="field"><span data-i18n="desc"></span><textarea id="desc" rows="3" maxlength="2000" data-i18n-ph="descPh"></textarea></label>
+            <label class="field"><span data-i18n="source"></span><input id="source" type="text" maxlength="200" data-i18n-ph="sourcePh"></label>
+            <div class="row">
+              <label class="field"><span data-i18n="color"></span><input id="color" type="color" value="#e4572e"></label>
+              <label class="field"><span data-i18n="mapLang"></span>
+                <select id="lang"><option value="auto" data-i18n="langAuto"></option><option value="en">English</option><option value="tr">Türkçe</option></select></label>
+            </div>
+          </details>
+
+          <details open class="sec"><summary data-i18n="secCols"></summary>
+            <div class="alert warn"><strong data-i18n="warnTitle"></strong> <span data-i18n="warnBody"></span></div>
+            <div class="row small">
+              <button type="button" id="colsSafe" class="link" data-i18n="colsSafe"></button>
+              <button type="button" id="colsNone" class="link" data-i18n="colsNone"></button>
+            </div>
+            <div class="tablewrap"><table id="colTable">
+              <thead><tr><th data-i18n="thName"></th><th data-i18n="thInclude"></th><th data-i18n="thPopup"></th><th data-i18n="thLabel"></th></tr></thead>
+              <tbody></tbody></table></div>
+            <div id="piiBox" class="alert danger" hidden></div>
+          </details>
+
+          <details open class="sec"><summary data-i18n="secStyle"></summary>
+            <div class="row">
+              <label class="field"><span data-i18n="styleBy"></span>
+                <select id="styleMode"><option value="single" data-i18n="styleSingle"></option><option value="category" data-i18n="styleCat"></option><option value="graduated" data-i18n="styleGrad"></option></select></label>
+              <label class="field"><span data-i18n="styleField"></span><select id="styleField"></select></label>
+            </div>
+          </details>
+
+          <details open class="sec"><summary data-i18n="secSize"></summary>
+            <label class="field"><span><span data-i18n="decimals"></span>: <b id="decVal"></b> <em id="decHint"></em></span><input id="decimals" type="range" min="1" max="8" step="1" value="5"></label>
+            <div class="row">
+              <label class="field"><span data-i18n="simplify"></span>
+                <select id="simplify"><option value="0" data-i18n="simOff"></option><option value="2">2 m</option><option value="10">10 m</option><option value="50">50 m</option><option value="200">200 m</option><option value="1000">1 km</option></select></label>
+              <label class="field"><span data-i18n="compress"></span>
+                <select id="compress"><option value="auto" data-i18n="compAuto"></option><option value="true" data-i18n="compOn"></option><option value="false" data-i18n="compOff"></option></select></label>
+            </div>
+          </details>
+
+          <details class="sec"><summary data-i18n="secOpts"></summary>
+            <label class="check"><input id="optLabels" type="checkbox" checked> <span data-i18n="optLabels"></span></label>
+            <label class="check"><input id="optSearch" type="checkbox" checked> <span data-i18n="optSearch"></span></label>
+            <label class="check"><input id="optOsm" type="checkbox" checked> <span data-i18n="optOsm"></span></label>
+            <p class="hint" data-i18n="osmHint"></p>
+            <label class="check"><input id="optMade" type="checkbox" checked> <span data-i18n="optMade"></span></label>
+          </details>
+        </div>
+
+        <div id="previewPane" class="pane preview">
+          <div class="dlbar">
+            <div class="size"><b id="sizeVal">-</b> <span id="sizeDetail"></span></div>
+            <button type="button" id="download" class="primary big" data-i18n="download"></button>
+          </div>
+          <div id="warns"></div>
+          <div class="frame">
+            <iframe id="frame" title="Preview" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" allow="fullscreen; geolocation"></iframe>
+            <div id="frameOff" class="frameoff" hidden><p data-i18n="previewOff"></p><button type="button" id="previewOn" class="primary" data-i18n="previewLoad"></button></div>
+          </div>
+          <p class="hint" data-i18n="afterDl"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span data-i18n="footer"></span>
+    <a href="https://github.com/mveyseldelibas/mapbrief" target="_blank" rel="noopener noreferrer">GitHub</a> ·
+    <a href="https://github.com/mveyseldelibas/mapbrief/blob/main/THIRD_PARTY_LICENSES.md" target="_blank" rel="noopener noreferrer" data-i18n="licenses"></a>
+  </footer>
+  <script type="module" src="/src/app/main.js"></script>
+</body>
+</html>

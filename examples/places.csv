@@ -1,0 +1,244 @@
+name,country,population,latitude,longitude
+"Vatican City","Vatican",832,41.9033,12.4534
+"San Marino","San Marino",29579,43.9361,12.4418
+"Vaduz","Liechtenstein",36281,47.1337,9.5167
+"Lobamba","eSwatini",9782,-26.4667,31.2
+"Luxembourg","Luxembourg",107260,49.6117,6.13
+"Palikir","Federated States of Micronesia",4645,6.9166,158.15
+"Majuro","Marshall Islands",25400,7.103,171.38
+"Funafuti","Tuvalu",4749,-8.5167,179.2166
+"Melekeok","Palau",7026,7.4874,134.6265
+"Bir Lehlou","Western Sahara",500,26.1192,-9.6525
+"Monaco","Monaco",36371,43.7396,7.4069
+"Tarawa","Kiribati",28802,1.3382,173.0176
+"Moroni","Comoros",128698,-11.7042,43.2402
+"Andorra","Andorra",53998,42.5108,1.5266
+"Port-of-Spain","Trinidad and Tobago",294934,10.652,-61.517
+"Kigali","Rwanda",860000,-1.9516,30.0586
+"Mbabane","eSwatini",90138,-26.3167,31.1333
+"Juba","South Sudan",111975,4.83,31.58
+"The Hague","Netherlands",1406000,52.08,4.27
+"Ljubljana","Slovenia",314807,46.0553,14.515
+"Bratislava","Slovakia",423737,48.15,17.117
+"Doha","Qatar",1450000,25.2866,51.533
+"Podgorica","Montenegro",145850,42.466,19.2663
+"Sri Jayawardenepura Kotte","Sri Lanka",115826,6.9,79.95
+"Baguio","Philippines",447824,16.43,120.5699
+"Dodoma","Tanzania",218269,-6.1833,35.75
+"Bern","Switzerland",275329,46.9167,7.467
+"Laayoune","Morocco",188084,27.15,-13.2
+"Pristina","Kosovo",465186,42.6667,21.166
+"Roseau","Dominica",23336,15.301,-61.387
+"Djibouti","Djibouti",923000,11.595,43.148
+"Putrajaya","Malaysia",67964,2.9325,101.695
+"Kyoto","Japan",1805000,35.0319,135.7481
+"Banjul","The Gambia",43094,13.4539,-16.5917
+"Skopje","North Macedonia",494087,42,21.4335
+"Bridgetown","Barbados",191152,13.102,-59.6165
+"Porto-Novo","Benin",300000,6.4833,2.6166
+"Bujumbura","Burundi",331700,-3.3761,29.36
+"Kingstown","Saint Vincent and the Grenadines",49485,13.1558,-61.2202
+"Castries","Saint Lucia",37963,14.0079,-60.9929
+"Basseterre","Saint Kitts and Nevis",21887,17.302,-62.717
+"Port Louis","Mauritius",595491,-20.1666,57.5
+"Saint George's","Grenada",33734,12.0526,-61.7416
+"Manama","Bahrain",563920,26.2361,50.5831
+"Saint John's","Antigua and Barbuda",35499,17.118,-61.85
+"Montevideo","Uruguay",1513000,-34.9054,-56.1868
+"Lomé","Togo",1452000,6.1339,1.2208
+"Tunis","Tunisia",2412500,36.8028,10.1797
+"Abu Dhabi","United Arab Emirates",603492,24.4667,54.3666
+"Ashgabat","Turkmenistan",727700,37.95,58.3833
+"Lusaka","Zambia",1328000,-15.4147,28.2814
+"Harare","Zimbabwe",1572000,-17.8158,31.0428
+"Dili","East Timor",234331,-8.5594,125.5795
+"Port Vila","Vanuatu",44040,-17.7334,168.3166
+"Tegucigalpa","Honduras",946000,14.104,-87.2195
+"Georgetown","Guyana",264350,6.802,-58.167
+"Reykjavík","Iceland",166212,64.1435,-21.9365
+"Port-au-Prince","Haiti",1998000,18.543,-72.338
+"Kampala","Uganda",1420000,0.3186,32.5814
+"Paramaribo","Suriname",254169,5.835,-55.167
+"Niamey","Niger",915000,13.5187,2.1147
+"Dushanbe","Tajikistan",1086244,38.56,68.7739
+"Asunción","Paraguay",1870000,-25.2907,-57.6258
+"Managua","Nicaragua",920000,12.155,-86.2704
+"Freetown","Sierra Leone",827000,8.472,-13.2362
+"Islamabad","Pakistan",780000,33.6894,73.0806
+"Kathmandu","Nepal",895000,27.7186,85.3147
+"Bloemfontein","South Africa",463064,-29.12,26.2299
+"Pretoria","South Africa",1338000,-25.705,28.2275
+"Port Moresby","Papua New Guinea",283733,-9.4647,147.1925
+"Honiara","Solomon Islands",76328,-9.438,159.9498
+"Panama City","Panama",1281000,8.97,-79.535
+"Rabat","Morocco",1705000,34.0253,-6.8364
+"Chișinău","Moldova",688134,47.005,28.8577
+"Maputo","Mozambique",1446000,-25.9533,32.5872
+"Mogadishu","Somalia",1100000,2.0686,45.3647
+"Muscat","Oman",734697,23.5852,58.3783
+"Colombo","Sri Lanka",217000,6.932,79.8578
+"Ulaanbaatar","Mongolia",885000,47.9186,106.9147
+"Windhoek","Namibia",268132,-22.57,17.0835
+"Abuja","Nigeria",1576000,9.0546,7.4895
+"Bissau","Guinea Bissau",403339,11.865,-15.5984
+"Amman","Jordan",1060000,31.952,35.9314
+"Vilnius","Lithuania",542366,54.6834,25.3166
+"Riga","Latvia",742572,56.95,24.1
+"Bishkek","Kyrgyzstan",837000,42.875,74.5833
+"Maseru","Lesotho",361324,-29.3167,27.4833
+"Antananarivo","Madagascar",1697000,-18.9147,47.5147
+"Quito","Ecuador",1701000,-0.213,-78.502
+"San José","Costa Rica",1284000,9.9304,-84.0788
+"San Salvador","El Salvador",1433000,13.7033,-89.2156
+"Kingston","Jamaica",937700,17.9771,-76.7674
+"N'Djamena","Chad",989000,12.115,15.0472
+"Malabo","Equatorial Guinea",155963,3.75,8.7833
+"Asmara","Eritrea",620802,15.3333,38.9333
+"Zagreb","Croatia",722526,45.8,16
+"Tallinn","Estonia",394024,59.4339,24.728
+"Lilongwe","Malawi",646750,-13.9833,33.7833
+"Guatemala City","Guatemala",1024000,14.6231,-90.5289
+"Libreville","Gabon",578156,0.3854,9.458
+"Suva","Fiji",175399,-18.133,178.4417
+"Valparaíso","Chile",854000,-33.0477,-71.617
+"Nouakchott","Mauritania",742144,18.0864,-15.9753
+"Bamako","Mali",1494000,12.652,-8.002
+"Beirut","Lebanon",1846000,33.8739,35.5078
+"Tbilisi","Georgia",1100000,41.727,44.7888
+"Nur-Sultan","Kazakhstan",345604,51.1811,71.4278
+"Vientiane","Laos",754000,17.9667,102.6
+"Brazzaville","Congo (Brazzaville)",1355000,-4.2572,15.2827
+"Conakry","Guinea",1494000,9.5335,-13.6822
+"Yamoussoukro","Ivory Coast",206499,6.8184,-5.2755
+"Ottawa","Canada",1145000,45.4186,-75.702
+"Belgrade","Serbia",1099000,44.8206,20.466
+"Bandar Seri Begawan","Brunei",296500,4.8833,114.9333
+"Sucre","Bolivia",224838,-19.041,-65.2595
+"Belmopan","Belize",15220,17.252,-88.7671
+"Bangui","Central African Republic",831925,4.3666,18.5583
+"Yaoundé","Cameroon",1611000,3.8686,11.5147
+"Tirana","Albania",895350,41.3275,19.8189
+"Yerevan","Armenia",1102000,40.1831,44.5116
+"Baku","Azerbaijan",2122300,40.3972,49.8603
+"Phnom Penh","Cambodia",1466000,11.552,104.9147
+"La Paz","Bolivia",1590000,-16.496,-68.1519
+"Cotonou","Benin",762000,6.363,2.4044
+"Sofia","Bulgaria",1185000,42.6853,23.3147
+"Minsk","Belarus",1805000,53.9019,27.5647
+"Thimphu","Bhutan",98676,27.473,89.639
+"Gaborone","Botswana",208411,-24.6463,25.9119
+"Canberra","Australia",327700,-35.283,149.129
+"Ouagadougou","Burkina Faso",1149000,12.3723,-1.5267
+"Sarajevo","Bosnia and Herzegovina",696731,43.85,18.383
+"Naypyidaw","Myanmar",930000,19.7685,96.1167
+"Nuku'alofa","Tonga",42620,-21.1385,-175.2206
+"Hargeisa","Somaliland",477876,9.56,44.0653
+"Victoria","Seychelles",33576,-4.6166,55.45
+"São Tomé","Sao Tome and Principe",88219,0.3375,6.7297
+"Apia","Samoa",61916,-13.8357,-171.7686
+"Valletta","Malta",368250,35.8997,14.5147
+"Malé","Maldives",112927,4.172,73.5089
+"Jerusalem","Israel",1029300,31.7784,35.2066
+"Praia","Cape Verde",113364,14.9167,-23.5167
+"Nassau","The Bahamas",227940,25.0834,-77.35
+"Nicosia","Cyprus",224300,35.1667,33.3666
+"Wellington","New Zealand",393400,-41.2921,174.7772
+"Hanoi","Vietnam",4378000,21.0353,105.8481
+"Ankara","Turkey",3716000,39.9292,32.8624
+"Budapest","Hungary",1679000,47.502,19.0814
+"Sanaa","Yemen",2008000,15.3567,44.2046
+"Bucharest","Romania",1942000,44.4353,26.098
+"Damascus","Syria",2466000,33.502,36.2981
+"Lisbon","Portugal",2812000,38.7247,-9.1468
+"Khartoum","Sudan",4754000,15.59,32.5322
+"Oslo","Norway",835000,59.9186,10.748
+"Warsaw","Poland",1707000,52.2309,21.0053
+"Pyongyang","North Korea",3300000,39.0214,125.7527
+"Dar es Salaam","Tanzania",2930000,-6.7981,39.2664
+"Dublin","Ireland",1059000,53.3467,-6.257
+"Monrovia","Liberia",1041000,6.3146,-10.7997
+"Kuala Lumpur","Malaysia",1448000,3.1398,101.6887
+"Havana","Cuba",2174000,23.1339,-82.3661
+"Prague","Czechia",1162000,50.087,14.4229
+"Kuwait City","Kuwait",2063000,29.3717,47.9764
+"Santo Domingo","Dominican Republic",2154000,18.4707,-69.9297
+"Accra","Ghana",2121000,5.552,-0.2187
+"Tripoli","Libya",2189000,32.8925,13.18
+"Tel Aviv","Israel",3112000,32.0819,34.7681
+"Helsinki","Finland",1115000,60.1638,24.9325
+"København","Denmark",1085000,55.6805,12.5615
+"Abidjan","Ivory Coast",3802000,5.3231,-4.0202
+"Brasília","Brazil",3716996,-15.7814,-47.918
+"Brussels","Belgium",1743000,50.8353,4.3314
+"Dhaka","Bangladesh",12797394,23.725,90.4066
+"Luanda","Angola",5172900,-8.8363,13.2325
+"Algiers","Algeria",3354000,36.765,3.0486
+"Yangon","Myanmar",4088000,16.7853,96.1647
+"San Francisco","United States of America",3450000,37.7843,-122.3996
+"Denver","United States of America",2313000,39.7411,-104.986
+"Houston","United States of America",4459000,29.7413,-95.3484
+"Miami","United States of America",5585000,25.7896,-80.2261
+"Atlanta","United States of America",4506000,33.7395,-84.3676
+"Chicago","United States of America",8990000,41.848,-87.6352
+"Caracas","Venezuela",2985000,10.5029,-66.919
+"Kyiv","Ukraine",2709000,50.4353,30.5147
+"Dubai","United Arab Emirates",1379000,25.2149,55.2869
+"Tashkent","Uzbekistan",2184000,41.3038,69.2688
+"Madrid","Spain",5567000,40.402,-3.6853
+"Geneva","Switzerland",1240000,46.21,6.14
+"Stockholm","Sweden",1264000,59.3241,18.0663
+"Bangkok","Thailand",6704000,13.7519,100.5147
+"Lima","Peru",8012000,-12.0461,-77.052
+"Dakar","Senegal",2604000,14.7178,-17.4751
+"Johannesburg","South Africa",3435000,-26.1681,28.0281
+"Amsterdam","Netherlands",1031000,52.3519,4.9147
+"Casablanca","Morocco",3181000,33.6019,-7.6183
+"Seoul","South Korea",9796000,37.5683,126.9978
+"Manila","Philippines",11100000,14.6061,120.9803
+"Monterrey","Mexico",3712000,25.6719,-100.3319
+"Berlin","Germany",3406000,52.5238,13.3996
+"Ürümqi","China",3575000,43.807,87.5731
+"Chengdu","China",4123000,30.6719,104.0681
+"Ōsaka","Japan",11294000,34.6911,135.5038
+"Kinshasa","Congo (Kinshasa)",7843000,-4.3278,15.313
+"New Delhi","India",317797,28.6,77.2
+"Bengaluru","India",6787000,12.9719,77.5581
+"Athens","Greece",3242000,37.9853,23.7314
+"Baghdad","Iraq",5054000,33.3406,44.3919
+"Addis Ababa","Ethiopia",3100000,9.0353,38.6981
+"Tehran","Iran",7873000,35.6739,51.4224
+"Vancouver","Canada",2313328,49.2754,-123.1236
+"Toronto","Canada",5213000,43.6646,-79.3895
+"Buenos Aires","Argentina",12795000,-34.6107,-58.4325
+"Kabul","Afghanistan",3277000,34.5186,69.1813
+"Vienna","Austria",2400000,48.202,16.3647
+"Melbourne","Australia",4170000,-37.8181,144.9731
+"Taipei","Taiwan",6900273,25.0358,121.5683
+"Auckland","New Zealand",1377200,-36.8481,174.763
+"Los Angeles","United States of America",12500000,34.0492,-118.232
+"Washington,  D.C.","United States of America",4338000,38.9015,-77.0114
+"New York","United States of America",19040000,40.7216,-73.9957
+"London","United Kingdom",8567000,51.5019,-0.1187
+"Istanbul","Turkey",10061000,41.0176,28.9743
+"Riyadh","Saudi Arabia",4465000,24.6345,46.7205
+"Cape Town","South Africa",3215000,-33.9181,18.433
+"Moscow","Russia",10452000,55.7541,37.6136
+"Mexico City","Mexico",19028000,19.4444,-99.1329
+"Lagos","Nigeria",9466000,6.4452,3.3896
+"Rome","Italy",3339000,41.8979,12.4813
+"Beijing","China",11106000,39.9017,116.3942
+"Nairobi","Kenya",3010000,-1.2814,36.8147
+"Jakarta","Indonesia",9125000,-6.1725,106.8275
+"Bogota","Colombia",7772000,4.5984,-74.0853
+"Cairo","Egypt",11893000,30.0519,31.248
+"Shanghai","China",14987000,31.2184,121.4346
+"Tokyo","Japan",35676000,35.687,139.7495
+"Mumbai","India",18978000,19.0684,72.8758
+"Paris","France",9904000,48.8581,2.353
+"Santiago","Chile",5720000,-33.4402,-70.6505
+"Kolkata","India",14787000,22.5696,88.3691
+"Rio de Janeiro","Brazil",11748000,-22.9073,-43.2121
+"São Paulo","Brazil",18845000,-23.5567,-46.627
+"Sydney","Australia",4630000,-33.8714,151.2125
+"Singapore","Singapore",5183700,1.295,103.8539
+"Hong Kong","Hong Kong S.A.R.",7206000,22.3069,114.1831
