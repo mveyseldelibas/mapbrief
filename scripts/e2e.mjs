@@ -351,6 +351,43 @@ await section('geolocation', async () => {
   await ctx.close();
 });
 
+// ---------------------------------------------------------------------------------------------------------------
+// PWA: installable manifest, offline after the first visit, files from the Android share sheet (share_target)
+await section('pwa', async () => {
+  const ctx = await browser.newContext({ locale: 'en-US' });
+  const page = await ctx.newPage();
+  await page.goto(base);
+  const m = await page.evaluate(async () => (await fetch('./manifest.webmanifest')).json());
+  check('pwa: manifest has name, standalone display and 192/512 icons',
+    m.name === 'mapbrief' && m.display === 'standalone' && ['192x192', '512x512'].every((s) => m.icons.some((i) => i.sizes === s)));
+  check('pwa: manifest declares a file share_target', m.share_target?.method === 'POST' && m.share_target.params.files[0].accept.includes('.kml'));
+  const sw = await page.evaluate(async () => {
+    await navigator.serviceWorker.ready;
+    const keys = await caches.keys();
+    const name = keys.find((k) => k.startsWith('mapbrief-') && k !== 'mapbrief-share');
+    return { name, cached: name ? (await (await caches.open(name)).keys()).length : 0 };
+  });
+  check('pwa: service worker precaches the app', sw.name && sw.cached > 5, `${sw.cached} files`);
+  await page.reload();
+  const shared = await page.evaluate(async () => {
+    const fd = new FormData();
+    const gj = JSON.stringify({ type: 'FeatureCollection', features: [{ type: 'Feature', properties: { name: 'A' }, geometry: { type: 'Point', coordinates: [29, 41] } }] });
+    fd.append('files', new File([gj], 'shared.geojson', { type: 'application/geo+json' }));
+    const res = await fetch('./share-target', { method: 'POST', body: fd });
+    return res.url;
+  });
+  check('pwa: share_target POST redirects to ?shared=1', shared.endsWith('/?shared=1'), shared);
+  await page.goto(new URL('./?shared=1', base).href);
+  await page.waitForFunction(() => document.getElementById('fileName').textContent === 'shared.geojson', null, { timeout: 15000 });
+  const after = await page.evaluate(async () => ({ url: location.search, left: (await (await caches.open('mapbrief-share')).keys()).length }));
+  check('pwa: the shared file opens and its temporary copy is deleted', after.url === '' && after.left === 0, JSON.stringify(after));
+  await ctx.setOffline(true);
+  await page.goto(base);
+  const offline = await page.evaluate(() => document.querySelector('h1')?.textContent || '');
+  check('pwa: the app opens offline after the first visit', offline.length > 0, offline);
+  await ctx.close();
+});
+
 await browser.close();
 server.close();
 const failed = results.filter((r) => !r.ok);

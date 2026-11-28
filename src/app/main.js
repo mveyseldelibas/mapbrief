@@ -295,6 +295,7 @@ function rebuild() {
   }
   $('download').disabled = false;
   state.built = r;
+  $('shareOut').hidden = !canShareFile(r.filename);
   $('sizeVal').textContent = fmtSize(r.bytes);
   $('sizeDetail').textContent = `${r.count.toLocaleString()} ${t('features')} · ${r.cols.length} ${state.lang === 'tr' ? 'sütun' : 'columns'} · ${t('viewer')} ${fmtSize(r.baseBytes)} + ${t('data')} ${fmtSize(r.dataBytes)}`;
   renderWarnings();
@@ -351,6 +352,53 @@ function download() {
   setTimeout(() => URL.revokeObjectURL(url), 10000);
 }
 
+// The phone's share sheet (WhatsApp, e-mail...) for the finished map, where the browser can share files.
+function canShareFile(filename) {
+  try {
+    return typeof navigator.canShare === 'function' && navigator.canShare({ files: [new File(['x'], filename, { type: 'text/html' })] });
+  } catch {
+    return false;
+  }
+}
+
+async function shareOut() {
+  if (!state.built) return;
+  const file = new File([state.built.html], state.built.filename, { type: 'text/html' });
+  try {
+    await navigator.share({ files: [file], title: state.s.title || state.built.filename });
+  } catch (e) {
+    if (e && e.name === 'AbortError') return; // the user closed the share sheet
+    download();
+  }
+}
+
+// Files sent from the Android share sheet arrive through the service worker (manifest share_target) as ./?shared=N.
+async function takeShared() {
+  const params = new URLSearchParams(location.search);
+  if (!params.has('shared')) return;
+  history.replaceState(null, '', location.pathname);
+  if (!('caches' in window)) return showError(t('errShared'));
+  try {
+    const cache = await caches.open('mapbrief-share');
+    const files = [];
+    for (const key of await cache.keys()) {
+      const res = await cache.match(key);
+      const blob = await res.blob();
+      files.push(new File([blob], decodeURIComponent(res.headers.get('x-file-name') || 'shared'), { type: blob.type }));
+      await cache.delete(key);
+    }
+    if (files.length) await loadFiles(files);
+    else showError(t('errShared'));
+  } catch (e) {
+    showError(`${t('errShared')} (${e instanceof Error ? e.message : e})`);
+  }
+}
+
+function registerServiceWorker() {
+  if (!import.meta.env.PROD || !('serviceWorker' in navigator)) return;
+  navigator.serviceWorker.register('./sw.js').catch(() => {}); // the app still works without it, just not offline
+}
+
 // ------------------------------------------------------------------------------------------------------------------
 // wiring
 
@@ -398,6 +446,7 @@ function bind() {
   $('colsSafe').addEventListener('click', () => { const d = defaultColumns(state.ds); state.include = new Set(d.includeFields); state.popup = new Set(d.popupFields); state.s.labelField = d.labelField; renderTable(); changed(); });
   $('colsNone').addEventListener('click', () => { state.include.clear(); state.popup.clear(); state.s.labelField = null; state.s.styleMode = 'single'; $('styleMode').value = 'single'; renderStyleFields(); renderTable(); changed(); });
   $('download').addEventListener('click', download);
+  $('shareOut').addEventListener('click', shareOut);
   $('previewOn').addEventListener('click', () => { state.previewPaused = 'on'; rebuild(); });
 
   const tabs = { tabSet: 'settings', tabPrev: 'previewPane' };
@@ -414,4 +463,6 @@ function bind() {
 
 bind();
 applyI18n();
+registerServiceWorker();
+takeShared();
 window.__mapbriefApp = state; // handy for tests and debugging

@@ -6,6 +6,10 @@
   <title>mapbrief</title>
   <meta name="description" content="Turn a geodata file into one self-contained HTML map you can send over WhatsApp or e-mail. Offline, no account, your data never leaves your device.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231a6fd4'/%3E%3Cpath d='M16 6a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z' fill='%23fff'/%3E%3Ccircle cx='16' cy='13' r='2.6' fill='%231a6fd4'/%3E%3C/svg%3E">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="theme-color" content="#1a6fd4">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="mapbrief">
   <link rel="stylesheet" href="/src/app/style.css">
 </head>
 <body>
@@ -125,6 +129,7 @@
         <div id="previewPane" class="pane preview">
           <div class="dlbar">
             <div class="size"><b id="sizeVal">-</b> <span id="sizeDetail"></span></div>
+            <button type="button" id="shareOut" class="big" data-i18n="share" hidden></button>
             <button type="button" id="download" class="primary big" data-i18n="download"></button>
           </div>
           <div id="warns"></div>

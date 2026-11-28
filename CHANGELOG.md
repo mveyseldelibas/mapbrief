@@ -11,3 +11,4 @@ First version.
 - Defence in depth: values are inserted as text, data JSON is script-safe, and a Content-Security-Policy with a script hash and `connect-src 'none'` is embedded.
 - Command line: `npx mapbrief file.geojson -o map.html`.
 - English and Turkish interfaces.
+- Installable web app (PWA): manifest and icons, offline after the first visit (service worker with a precached build), Android share-sheet target for geodata files, and a **Share…** button that sends the finished `.html` through the phone's share sheet.
