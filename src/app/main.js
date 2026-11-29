@@ -37,6 +37,7 @@ function applyI18n() {
   for (const e of document.querySelectorAll('[data-i18n]')) e.textContent = t(e.dataset.i18n);
   for (const e of document.querySelectorAll('[data-i18n-ph]')) e.placeholder = t(e.dataset.i18nPh);
   for (const e of document.querySelectorAll('[data-i18n-aria]')) e.setAttribute('aria-label', t(e.dataset.i18nAria));
+  for (const e of document.querySelectorAll('[data-i18n-title]')) e.title = t(e.dataset.i18nTitle);
   for (const b of document.querySelectorAll('.lang')) b.setAttribute('aria-pressed', String(b.dataset.lang === state.lang));
   if (state.ds) { renderTable(); renderStyleFields(); renderWarnings(); updateDecHint(); }
 }
@@ -412,7 +413,8 @@ async function takeShared() {
 }
 
 // "Add to home screen": Chrome/Edge/Samsung give an install prompt (beforeinstallprompt); iPhone/iPad Safari and other
-// browsers only have it in their own menu, so the bar then says where. Hidden once running as an installed app.
+// browsers only have it in their own menu, so the app then says where. A bar invites once (closing it hides it for 7 days);
+// the button in the header stays, so the choice is never lost. Both are hidden once running as an installed app.
 const install = { prompt: null };
 const isIos = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const isTouch = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
@@ -423,28 +425,35 @@ function installDismissed() {
   try { return Date.now() - Number(localStorage.getItem(DISMISS_KEY) || 0) < 7 * 864e5; } catch { return false; }
 }
 
+const installable = () => !standalone() && !!(install.prompt || isIos || isTouch);
+
 function updateInstallBar() {
-  $('installBar').hidden = standalone() || installDismissed() || !(install.prompt || isIos || isTouch);
+  $('installHead').hidden = !installable();
+  $('installBar').hidden = !installable() || installDismissed();
 }
 
-async function installApp() {
-  if (install.prompt) {
-    const p = install.prompt;
-    install.prompt = null;
-    p.prompt();
-    try { await p.userChoice; } catch { /* closed */ }
-    updateInstallBar();
-    return;
-  }
+function showInstallHelp() {
   $('installText').textContent = t(isIos ? 'installIos' : 'installOther');
   $('installText').removeAttribute('data-i18n');
   $('install').hidden = true;
+  $('installBar').hidden = false;
+  $('installBar').scrollIntoView({ block: 'nearest' });
+}
+
+async function installApp() {
+  if (!install.prompt) return showInstallHelp();
+  const p = install.prompt;
+  install.prompt = null;
+  p.prompt();
+  try { await p.userChoice; } catch { /* closed */ }
+  updateInstallBar();
 }
 
 function bindInstall() {
   window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); install.prompt = e; updateInstallBar(); });
-  window.addEventListener('appinstalled', () => { install.prompt = null; $('installBar').hidden = true; });
+  window.addEventListener('appinstalled', () => { install.prompt = null; $('installBar').hidden = true; $('installHead').hidden = true; });
   $('install').addEventListener('click', installApp);
+  $('installHead').addEventListener('click', installApp);
   $('installClose').addEventListener('click', () => {
     try { localStorage.setItem(DISMISS_KEY, String(Date.now())); } catch { /* private mode */ }
     $('installBar').hidden = true;
