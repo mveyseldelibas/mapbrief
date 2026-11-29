@@ -412,11 +412,17 @@ async function takeShared() {
   }
 }
 
-// "Add to home screen", only on phones and tablets and only where the browser can install directly (beforeinstallprompt:
-// Chrome, Edge, Samsung Internet on Android). Where it cannot (iPhone Safari, Firefox) nothing is shown. When the app is
-// already installed the header button stays, disabled; inside the installed app nothing is shown.
+// "Add to home screen", only on phones and tablets. Chrome, Edge, Samsung Internet on Android: the button opens the
+// browser's install dialog (beforeinstallprompt). iPhone/iPad: no page can install itself there, so the button points at
+// Safari's Share button for "Add to Home Screen". When the app is already installed the header button stays, disabled;
+// inside the installed app nothing is shown.
 const install = { prompt: null, installed: false };
-const isMobile = (typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches) || /Android|iPhone|iPad|iPod|Mobi/i.test(navigator.userAgent);
+const UA = navigator.userAgent;
+const isIos = /iPad|iPhone|iPod/.test(UA) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const isIpad = isIos && (/iPad/.test(UA) || navigator.platform === 'MacIntel');
+const iosInApp = isIos && !/Safari\//.test(UA); // a chat or social app's built-in browser: it has no "Add to Home Screen"
+const iosOtherBrowser = isIos && /CriOS|EdgiOS|FxiOS/.test(UA); // Chrome/Edge/Firefox on iOS: Share sits in the address bar
+const isMobile = (typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches) || /Android|iPhone|iPad|iPod|Mobi/i.test(UA) || isIos;
 const standalone = () => (typeof matchMedia === 'function' && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
 const DISMISS_KEY = 'mapbrief.installDismissed';
 
@@ -427,17 +433,27 @@ function installDismissed() {
 function updateInstallBar() {
   const show = isMobile && !standalone();
   const head = $('installHead');
-  head.hidden = !show || !(install.prompt || install.installed);
-  head.disabled = !install.prompt;
-  const label = t(install.prompt ? 'install' : 'installed');
+  head.hidden = !show || !(install.prompt || install.installed || isIos);
+  head.disabled = !(install.prompt || isIos);
+  const label = t(install.prompt || isIos ? 'install' : 'installed');
   head.title = label;
   head.setAttribute('aria-label', label);
   $('installBar').hidden = !show || !install.prompt || installDismissed();
 }
 
+function toggleIosHint(open) {
+  const hint = $('iosHint');
+  hint.hidden = !open;
+  if (!open) return;
+  // the arrow points where Share is: bottom bar on iPhone Safari, top right on iPad and in Chrome/Edge/Firefox for iOS
+  hint.classList.toggle('top', isIpad || iosOtherBrowser);
+  hint.classList.toggle('inapp', iosInApp);
+  $('iosHintText').textContent = t(iosInApp ? 'iosInApp' : 'iosHint');
+}
+
 async function installApp() {
   const p = install.prompt;
-  if (!p) return;
+  if (!p) { if (isIos) toggleIosHint(true); return; }
   install.prompt = null;
   p.prompt();
   try { if ((await p.userChoice).outcome === 'accepted') install.installed = true; } catch { /* closed */ }
@@ -449,6 +465,7 @@ function bindInstall() {
   window.addEventListener('appinstalled', () => { install.prompt = null; install.installed = true; updateInstallBar(); });
   $('install').addEventListener('click', installApp);
   $('installHead').addEventListener('click', installApp);
+  $('iosHint').addEventListener('click', () => toggleIosHint(false));
   $('installClose').addEventListener('click', () => {
     try { localStorage.setItem(DISMISS_KEY, String(Date.now())); } catch { /* private mode */ }
     $('installBar').hidden = true;

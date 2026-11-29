@@ -78,6 +78,14 @@ td input { width: 20px; height: 20px; }
 #warns .alert { margin: 8px 0; padding: 10px 14px; font-size: 14px; }
 footer { text-align: center; color: var(--muted); font-size: 13px; padding: 20px 16px 30px; }
 [hidden] { display: none !important; }
+.ioshint { position: fixed; inset: 0; z-index: 50; background: rgb(0 0 0 / .35); }
+.ioshint .bubble { position: absolute; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(340px, calc(100% - 32px)); display: flex; gap: 12px; align-items: center; background: var(--card); color: var(--fg); border: 2px solid var(--accent); border-radius: 14px; padding: 14px 16px; font-size: 16px; box-shadow: 0 8px 28px rgb(0 0 0 / .3); }
+.ioshint .bubble svg { flex: none; width: 32px; height: 32px; color: var(--accent); }
+.ioshint .bubble::after { content: ""; position: absolute; left: 50%; bottom: -11px; margin-left: -10px; border: 10px solid transparent; border-bottom: 0; border-top-color: var(--accent); }
+.ioshint.top .bubble { top: calc(10px + env(safe-area-inset-top)); bottom: auto; left: auto; right: 12px; transform: none; }
+.ioshint.top .bubble::after { top: -11px; bottom: auto; left: auto; right: 22px; margin: 0; border: 10px solid transparent; border-top: 0; border-bottom-color: var(--accent); }
+.ioshint.inapp .bubble::after { display: none; }
+.ioshint.inapp .bubble { top: 50%; bottom: auto; transform: translate(-50%, -50%); }
 .installbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px max(16px, env(safe-area-inset-left)); background: color-mix(in srgb, var(--accent) 12%, var(--card)); border-bottom: 1px solid var(--line); font-size: 14px; }
 .installbar span { flex: 1 1 200px; }
 .installbar .x { background: none; border: 0; color: var(--muted); font-size: 24px; line-height: 1; min-width: 44px; min-height: 44px; cursor: pointer; }
