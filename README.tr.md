@@ -3,9 +3,9 @@
 **Bir coğrafi veri dosyasını, WhatsApp ya da e-postayla gönderebileceğiniz tek bir `.html` haritaya çevirir.**
 Karşı taraf herhangi bir tarayıcıda açar: uygulama yok, hesap yok, internetsiz de çalışır. Veriniz hiçbir sunucuya gitmez.
 
-[English](README.md) · [Web uygulaması](https://mveyseldelibas.github.io/mapbrief/) (ilk Pages dağıtımından sonra) · MIT
+[English](README.md) · [Web uygulaması](https://mveyseldelibas.github.io/mapbrief/) · MIT
 
-![demo](docs/images/demo.gif)
+![Demo: KML dosyası tek .html haritaya dönüşüyor, WhatsApp ile gönderiliyor, diğer telefonda internetsiz açılıyor](docs/images/demo.gif)
 
 ## Neden
 

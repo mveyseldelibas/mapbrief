@@ -3,9 +3,9 @@
 **Turn a geodata file into one self-contained `.html` map you can send over WhatsApp or e-mail.**
 The other person opens it in any browser: no app, no account, and it works without internet. Your data never goes to a server.
 
-[Türkçe](README.tr.md) · [Web app](https://mveyseldelibas.github.io/mapbrief/) (after the first Pages deployment) · MIT
+[Türkçe](README.tr.md) · [Web app](https://mveyseldelibas.github.io/mapbrief/) · MIT
 
-![demo](docs/images/demo.gif)
+![Demo: a KML file becomes one .html map, shared over WhatsApp and opened offline on another phone](docs/images/demo.gif)
 
 ## Why
 
