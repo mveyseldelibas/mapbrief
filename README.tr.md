@@ -21,7 +21,7 @@ Bir CBS uzmanının elinde bir katman var. Onu görmesi gereken kişi (yönetici
 
 **Web uygulaması:** build'den (`npm run build`, sonra `dist/` klasörünü sunun) ya da GitHub Pages sitesinden açın. Dosyayı bırakın, ayarlayın, **.html indir**'e basın.
 
-**Telefonda uygulama olarak:** web uygulaması bir PWA'dır. GitHub Pages sitesini açıp üstteki şeritte **Ana ekrana ekle**'ye dokunun (Android Chrome yükleme penceresini açar; iPhone'da ve diğer tarayıcılarda şerit hangi menüyü kullanacağınızı yazar). İlk açılıştan sonra internetsiz de açılır ve çalışır.
+**Telefonda uygulama olarak:** web uygulaması bir PWA'dır. GitHub Pages sitesini açıp üstteki **Ana ekrana ekle**'ye dokunun (Android Chrome, Edge, Samsung Internet; yüklendikten sonra düğme soluk görünür). iPhone'da Safari'nin Paylaş düğmesi → **Ana Ekrana Ekle**. İlk açılıştan sonra internetsiz de açılır ve çalışır.
 
 - **Android:** ana ekrana eklendikten sonra mapbrief paylaş menüsünde görünür. WhatsApp, Gmail ya da Dosyalar'da bir `.kml`, `.geojson`, `.gpx`, `.zip`... dosyasını **mapbrief** ile paylaşın, doğrudan açılır. Harita hazır olunca **Paylaş…** düğmesi `.html` dosyasını kaydetmeden WhatsApp'a ya da e-postaya gönderir.
 - **iPhone:** iOS, web uygulamalarının paylaş menüsünden dosya almasına izin vermiyor. Dosyayı önce Dosyalar uygulamasına kaydedip mapbrief'te seçin. Hazır haritayı göndermek için **Paylaş…** çalışır.

@@ -412,12 +412,11 @@ async function takeShared() {
   }
 }
 
-// "Add to home screen": Chrome/Edge/Samsung give an install prompt (beforeinstallprompt); iPhone/iPad Safari and other
-// browsers only have it in their own menu, so the app then says where. A bar invites once (closing it hides it for 7 days);
-// the button in the header stays, so the choice is never lost. Both are hidden once running as an installed app.
-const install = { prompt: null };
-const isIos = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-const isTouch = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
+// "Add to home screen", only on phones and tablets and only where the browser can install directly (beforeinstallprompt:
+// Chrome, Edge, Samsung Internet on Android). Where it cannot (iPhone Safari, Firefox) nothing is shown. When the app is
+// already installed the header button stays, disabled; inside the installed app nothing is shown.
+const install = { prompt: null, installed: false };
+const isMobile = (typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches) || /Android|iPhone|iPad|iPod|Mobi/i.test(navigator.userAgent);
 const standalone = () => (typeof matchMedia === 'function' && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
 const DISMISS_KEY = 'mapbrief.installDismissed';
 
@@ -425,39 +424,39 @@ function installDismissed() {
   try { return Date.now() - Number(localStorage.getItem(DISMISS_KEY) || 0) < 7 * 864e5; } catch { return false; }
 }
 
-const installable = () => !standalone() && !!(install.prompt || isIos || isTouch);
-
 function updateInstallBar() {
-  $('installHead').hidden = !installable();
-  $('installBar').hidden = !installable() || installDismissed();
-}
-
-function showInstallHelp() {
-  $('installText').textContent = t(isIos ? 'installIos' : 'installOther');
-  $('installText').removeAttribute('data-i18n');
-  $('install').hidden = true;
-  $('installBar').hidden = false;
-  $('installBar').scrollIntoView({ block: 'nearest' });
+  const show = isMobile && !standalone();
+  const head = $('installHead');
+  head.hidden = !show || !(install.prompt || install.installed);
+  head.disabled = !install.prompt;
+  const label = t(install.prompt ? 'install' : 'installed');
+  head.title = label;
+  head.setAttribute('aria-label', label);
+  $('installBar').hidden = !show || !install.prompt || installDismissed();
 }
 
 async function installApp() {
-  if (!install.prompt) return showInstallHelp();
   const p = install.prompt;
+  if (!p) return;
   install.prompt = null;
   p.prompt();
-  try { await p.userChoice; } catch { /* closed */ }
+  try { if ((await p.userChoice).outcome === 'accepted') install.installed = true; } catch { /* closed */ }
   updateInstallBar();
 }
 
 function bindInstall() {
-  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); install.prompt = e; updateInstallBar(); });
-  window.addEventListener('appinstalled', () => { install.prompt = null; $('installBar').hidden = true; $('installHead').hidden = true; });
+  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); install.prompt = e; install.installed = false; updateInstallBar(); });
+  window.addEventListener('appinstalled', () => { install.prompt = null; install.installed = true; updateInstallBar(); });
   $('install').addEventListener('click', installApp);
   $('installHead').addEventListener('click', installApp);
   $('installClose').addEventListener('click', () => {
     try { localStorage.setItem(DISMISS_KEY, String(Date.now())); } catch { /* private mode */ }
     $('installBar').hidden = true;
   });
+  // Android Chrome tells a page whether its own app is on the home screen (manifest related_applications)
+  if (isMobile && typeof navigator.getInstalledRelatedApps === 'function') {
+    navigator.getInstalledRelatedApps().then((apps) => { if (apps.length) { install.installed = true; updateInstallBar(); } }).catch(() => {});
+  }
   updateInstallBar();
 }
 
