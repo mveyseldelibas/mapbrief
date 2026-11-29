@@ -36,6 +36,7 @@ function applyI18n() {
   document.documentElement.lang = state.lang;
   for (const e of document.querySelectorAll('[data-i18n]')) e.textContent = t(e.dataset.i18n);
   for (const e of document.querySelectorAll('[data-i18n-ph]')) e.placeholder = t(e.dataset.i18nPh);
+  for (const e of document.querySelectorAll('[data-i18n-aria]')) e.setAttribute('aria-label', t(e.dataset.i18nAria));
   for (const b of document.querySelectorAll('.lang')) b.setAttribute('aria-pressed', String(b.dataset.lang === state.lang));
   if (state.ds) { renderTable(); renderStyleFields(); renderWarnings(); updateDecHint(); }
 }
@@ -146,6 +147,12 @@ function initSettings(ds) {
   };
   state.include = new Set(d.includeFields);
   state.popup = new Set(d.popupFields);
+  if (ds.fileField) { // several files combined: one colour per file, and the file name in the popup
+    state.s.styleMode = 'category';
+    state.s.styleField = ds.fileField;
+    state.include.add(ds.fileField);
+    state.popup.add(ds.fileField);
+  }
   state.previewPaused = false;
 }
 
@@ -300,6 +307,16 @@ function rebuild() {
   $('sizeDetail').textContent = `${r.count.toLocaleString()} ${t('features')} · ${r.cols.length} ${state.lang === 'tr' ? 'sütun' : 'columns'} · ${t('viewer')} ${fmtSize(r.baseBytes)} + ${t('data')} ${fmtSize(r.dataBytes)}`;
   renderWarnings();
   renderPiiBox();
+  showFrame();
+}
+
+// A map drawn inside a hidden pane (the phone layout's Preview tab) gets a zero size and stays blank, so the preview is
+// only drawn while visible and redrawn when the tab is opened.
+function showFrame() {
+  const r = state.built;
+  if (!r) return;
+  if (!$('previewPane').getClientRects().length) { state.frameStale = true; return; }
+  state.frameStale = false;
   const big = r.bytes > 8 * MB;
   $('frameOff').hidden = !(big && state.previewPaused !== 'on');
   if (!big || state.previewPaused === 'on') $('frame').srcdoc = r.html;
@@ -394,6 +411,47 @@ async function takeShared() {
   }
 }
 
+// "Add to home screen": Chrome/Edge/Samsung give an install prompt (beforeinstallprompt); iPhone/iPad Safari and other
+// browsers only have it in their own menu, so the bar then says where. Hidden once running as an installed app.
+const install = { prompt: null };
+const isIos = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const isTouch = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
+const standalone = () => (typeof matchMedia === 'function' && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+const DISMISS_KEY = 'mapbrief.installDismissed';
+
+function installDismissed() {
+  try { return Date.now() - Number(localStorage.getItem(DISMISS_KEY) || 0) < 7 * 864e5; } catch { return false; }
+}
+
+function updateInstallBar() {
+  $('installBar').hidden = standalone() || installDismissed() || !(install.prompt || isIos || isTouch);
+}
+
+async function installApp() {
+  if (install.prompt) {
+    const p = install.prompt;
+    install.prompt = null;
+    p.prompt();
+    try { await p.userChoice; } catch { /* closed */ }
+    updateInstallBar();
+    return;
+  }
+  $('installText').textContent = t(isIos ? 'installIos' : 'installOther');
+  $('installText').removeAttribute('data-i18n');
+  $('install').hidden = true;
+}
+
+function bindInstall() {
+  window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); install.prompt = e; updateInstallBar(); });
+  window.addEventListener('appinstalled', () => { install.prompt = null; $('installBar').hidden = true; });
+  $('install').addEventListener('click', installApp);
+  $('installClose').addEventListener('click', () => {
+    try { localStorage.setItem(DISMISS_KEY, String(Date.now())); } catch { /* private mode */ }
+    $('installBar').hidden = true;
+  });
+  updateInstallBar();
+}
+
 function registerServiceWorker() {
   if (!import.meta.env.PROD || !('serviceWorker' in navigator)) return;
   navigator.serviceWorker.register('./sw.js').catch(() => {}); // the app still works without it, just not offline
@@ -455,13 +513,16 @@ function bind() {
       $(btn).setAttribute('aria-selected', String(btn === id));
       $(pane).setAttribute('hidden-mobile', String(btn !== id));
     }
+    if (state.frameStale) showFrame();
   };
+  window.addEventListener('resize', () => { if (state.frameStale) showFrame(); }); // e.g. a tablet turned to landscape
   $('tabSet').addEventListener('click', () => showTab('tabSet'));
   $('tabPrev').addEventListener('click', () => showTab('tabPrev'));
   showTab('tabSet');
 }
 
 bind();
+bindInstall();
 applyI18n();
 registerServiceWorker();
 takeShared();

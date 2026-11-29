@@ -201,3 +201,25 @@ describe('error handling', () => {
     await expect(readDataset([file('z.zip', zipSync({ 'a.txt': strToU8('hi') }))])).rejects.toThrow(/no supported geodata/i);
   });
 });
+
+describe('several files at once', () => {
+  it('combines a KML and a GeoJSON into one map with a file column', async () => {
+    const kml = '<?xml version="1.0"?><kml xmlns="http://www.opengis.net/kml/2.2"><Document><Placemark><name>A</name><Point><coordinates>30,40,0</coordinates></Point></Placemark></Document></kml>';
+    const d = await readDataset([file('yerler.kml', kml), file('pts.geojson', JSON.stringify(POINTS))]);
+    expect(d.features).toHaveLength(4);
+    expect(d.fileField).toBe('file');
+    expect(d.features.map((f) => f.properties.file)).toEqual(['yerler.kml', 'pts.geojson', 'pts.geojson', 'pts.geojson']);
+    expect(d.format).toBe('kml + geojson');
+    expect(d.name).toBe('yerler + pts');
+    expect(d.notes[0]).toMatch(/2 files were combined/);
+    const same = await readDataset([file('a.kml', kml), file('a.geojson', JSON.stringify(POINTS))]);
+    expect(same.name).toBe('a');
+    expect(new Set(same.features.map((f) => f.properties.file))).toEqual(new Set(['a.kml', 'a.geojson']));
+  });
+  it('skips an unreadable file with a note and keeps the rest', async () => {
+    const d = await readDataset([file('pts.geojson', JSON.stringify(POINTS)), file('photo.jpg', new Uint8Array([0xff, 0xd8, 0xff, 0xe0]))]);
+    expect(d.features).toHaveLength(3);
+    expect(d.fileField).toBeUndefined();
+    expect(d.notes.some((n) => n.startsWith('photo.jpg was skipped'))).toBe(true);
+  });
+});

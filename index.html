@@ -22,12 +22,18 @@
     </nav>
   </header>
 
+  <div id="installBar" class="installbar" role="region" aria-label="Install" hidden>
+    <span id="installText" data-i18n="installText"></span>
+    <button type="button" id="install" class="primary" data-i18n="install"></button>
+    <button type="button" id="installClose" class="x" data-i18n-aria="close">×</button>
+  </div>
+
   <main>
     <section id="intro">
       <h1 data-i18n="h1">A map you can send as one file</h1>
       <p class="lead" data-i18n="lead"></p>
       <label id="drop" class="drop" tabindex="0">
-        <input id="file" type="file" multiple hidden accept=".geojson,.json,.geojsonl,.ndjson,.zip,.shp,.dbf,.shx,.prj,.cpg,.kml,.kmz,.gpx,.csv,.tsv,.txt,.gpkg,.fgb">
+        <input id="file" type="file" multiple hidden>
         <strong data-i18n="dropTitle"></strong>
         <span data-i18n="dropFormats"></span>
         <span class="privacy" data-i18n="privacy"></span>

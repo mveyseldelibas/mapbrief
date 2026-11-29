@@ -343,10 +343,10 @@ export async function readDataset(files, opts = {}) {
   if (!files.length) throw new Error('No file given.');
   const groups = groupFiles(files);
   if (!groups.length) throw new Error('No readable file among the dropped files.');
+  if (groups.some((x) => x.kind !== 'shapefile') && groups.length > 1) return readMany(groups, opts);
   const g = groups[0];
   let r;
   let name;
-  let used = 1;
   if (g.kind === 'shapefile') {
     const shpGroups = groups.filter((x) => x.kind === 'shapefile');
     const parts = shpGroups.map((x) => readShapefileParts(x.files.map((f) => ({ ext: extOf(f.name), bytes: f.bytes })), opts));
@@ -358,13 +358,11 @@ export async function readDataset(files, opts = {}) {
     }
     if (parts.length > 1) r.notes.push(`${parts.length} shapefiles were merged into one map.`);
     name = shpGroups.length > 1 ? stemOf(shpGroups[0].stem).replace(/_(point|line|polygon)s?$/i, '') : g.stem;
-    used = shpGroups.length;
   } else {
     name = stemOf(g.files[0].name);
     r = await readOne(g.files[0].name, g.files[0].bytes, opts);
   }
   const notes = [...r.notes];
-  if (groups.length > used) notes.push(`${groups.length - used} other dropped file(s) were ignored. One map is made from one dataset.`);
 
   // drop empty geometries
   const before = r.features.length;
@@ -414,3 +412,58 @@ export async function readDataset(files, opts = {}) {
   };
 }
 
+
+/**
+ * Several datasets dropped together (e.g. a KML and a GeoJSON): each is read on its own, then they are combined into one
+ * map. A "file" column (or "_file" if taken) holds the source file name, so the map can colour and filter by it. Files that
+ * need a question answered (coordinate columns, coordinate system) or cannot be read are skipped with a note.
+ */
+async function readMany(groups, opts) {
+  const parts = [];
+  const notes = [];
+  const { layer: _layer, ...rest } = opts;
+  for (const g of groups) {
+    const label = g.kind === 'shapefile' ? `${g.stem}.shp` : g.files[0].name;
+    try {
+      const d = await readDataset(g.files, rest);
+      if (d.needsColumns) { notes.push(`${label} was skipped: open it on its own to choose the coordinate columns.`); continue; }
+      if (d.needsCrs) { notes.push(`${label} was skipped: open it on its own to choose its coordinate system.`); continue; }
+      parts.push({ label, d });
+    } catch (e) {
+      notes.push(`${label} was skipped: ${e instanceof Error ? e.message : e}`);
+    }
+  }
+  if (!parts.length) throw new Error(notes.join(' ') || 'None of the files could be read.');
+  if (parts.length === 1) return { ...parts[0].d, notes: [...parts[0].d.notes, ...notes] };
+
+  const taken = new Set(parts.flatMap((p) => p.d.fields));
+  let key = 'file';
+  while (taken.has(key)) key = '_' + key;
+  const features = [];
+  const partNotes = [];
+  for (const { label, d } of parts) {
+    for (const f of d.features) features.push({ ...f, properties: { [key]: label, ...f.properties } });
+    partNotes.push(`${label}: ${d.features.length} feature(s), ${d.format}${d.crs.label !== WGS84 ? ', ' + d.crs.label : ''}.`);
+    if (d.layers && d.layers.length > 1) partNotes.push(`${label}: only the layer "${d.layer}" was used; open the file on its own to pick another.`);
+    for (const n of d.notes) partNotes.push(`${label}: ${n}`);
+  }
+  const stems = [...new Set(parts.map((p) => stemOf(p.label)))];
+  const fieldProfile = profileFields(features);
+  return {
+    name: stems.length > 2 ? `${stems[0]} + ${stems.length - 1}` : stems.join(' + '), // same-named .kml + .gpx: one name
+    format: [...new Set(parts.map((p) => p.d.format))].join(' + '),
+    features,
+    fields: fieldProfile.map((f) => f.name),
+    fieldProfile,
+    bounds: boundsOf(features),
+    crs: { label: WGS84, source: null },
+    needsCrs: false,
+    layers: null,
+    layer: null,
+    tabular: null,
+    needsColumns: false,
+    notes: [`${parts.length} files were combined into one map; the "${key}" column tells them apart.`, ...partNotes, ...notes],
+    encoding: null,
+    fileField: key,
+  };
+}

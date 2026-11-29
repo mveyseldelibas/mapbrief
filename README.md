@@ -27,7 +27,7 @@ A GIS person has a layer. The person who needs to see it (a manager, a village h
 
 **Web app:** open `index.html` from the build (`npm run build`, then serve `dist/`) or the GitHub Pages site. Drop a file, adjust, press **Download .html**.
 
-**On a phone, as an app:** the web app is a PWA. Open the GitHub Pages site and choose **Add to Home screen** (Android: Chrome menu; iPhone: Safari share button). After the first visit it opens and works without internet.
+**On a phone, as an app:** the web app is a PWA. Open the GitHub Pages site and tap **Add to home screen** in the bar at the top (Android Chrome opens its install dialog; on iPhone and other browsers the bar says which menu item to use). After the first visit it opens and works without internet.
 
 - **Android:** once added to the Home screen, mapbrief appears in the share sheet. In WhatsApp, Gmail or Files, share a `.kml`, `.geojson`, `.gpx`, `.zip`... with **mapbrief** and it opens straight away. When the map is ready, **Share…** sends the `.html` to WhatsApp or e-mail without saving it first.
 - **iPhone:** iOS does not let web apps receive files from the share sheet. Save the file to the Files app first, then pick it in mapbrief. **Share…** works for sending the finished map.
